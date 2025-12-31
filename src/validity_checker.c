@@ -67,6 +67,18 @@ Validity check_validity(int input[9][9]) {
     return VALID;
 }
 
+Validity check_local_validity(int input[9][9], const int row, const int col) {
+    const int row_validity = check_row_validity(input, row);
+    const int col_validity = check_col_validity(input, col);
+    const int block_validity = check_block_validity(input, row, col);
+    if (row_validity == ERROR || col_validity == ERROR || block_validity == ERROR)
+        return ERROR;
+    if (row_validity == INVALID || col_validity == INVALID || block_validity == INVALID)
+        return INVALID;
+
+    return VALID;
+}
+
 bool check_game_solved(int input[9][9]) {
     for (int i = 0; i < 9; i++)
         for (int j = 0; j < 9; j++)

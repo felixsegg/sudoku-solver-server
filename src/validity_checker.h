@@ -20,6 +20,8 @@ Validity check_col_validity(int input[9][9], int col);
 
 Validity check_validity(int input[9][9]);
 
+Validity check_local_validity(int input[9][9], int row, int col);
+
 bool check_game_solved(int input[9][9]);
 
 #endif //SUDOKU_SOLVER_SERVER_VALIDITY_CHECKER_H

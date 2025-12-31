@@ -222,7 +222,7 @@ static int do_work(int sudoku[9][9]) {
     return check_game_solved(sudoku);
 }
 
-int solve(const int input[9][9], int output[9][9]) {
+int felix_solve(const int input[9][9], int output[9][9]) {
     memcpy(output, input, sizeof(int) * 9 * 9);
 
     return do_work(output);
